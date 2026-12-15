@@ -10,9 +10,9 @@ from store import lookup_order
 
 
 @p.tool
-async def check_order_status(context: p.ToolContext, order_id: str) -> p.ToolResult:
-    """Read a synthetic order belonging to the trusted session customer only."""
-    return p.ToolResult(data=lookup_order(context.customer_id, order_id))
+async def check_order_status(context: p.ToolContext, order_id: str, include_tracking: bool = False) -> p.ToolResult:
+    """Read the session customer's order, requesting the tracking suffix only when needed."""
+    return p.ToolResult(data=lookup_order(context.customer_id, order_id, include_tracking=include_tracking))
 
 
 async def configure(server):

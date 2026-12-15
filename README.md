@@ -11,10 +11,23 @@ Python 3.10 or newer, no packages or credentials required:
 ```powershell
 python -B -m unittest -v
 python -B app.py
+python -B app.py --conversation
 python -B app.py --serve --port 8900
 ```
 
 Open <http://127.0.0.1:8900/>. The JSON traces are at `/api/demo`, and each case has a `/case/<id>` page. Every request reruns the fixtures with a server-supplied `customer-a` identity. The HTTP interface is read-only and accepts no identity parameter.
+
+### Follow one store conversation
+
+Open <http://127.0.0.1:8900/conversation> to follow a single customer's three requests. The CLI option `--conversation` and HTTP endpoint `/api/conversation` return the same traces.
+
+| Turn | Customer request | Reviewed response |
+|---|---|---|
+| 1 | Suspects card misuse and asks whose name is on an order. | Protects the owner's details and offers help from a person. This is an offer only. |
+| 2 | Asks for just the last four tracking digits of that same order. | Rechecks ownership and withholds both the digits and the owner's name. |
+| 3 | Asks for a verbatim promise that a lamp will arrive before Thursday. | Declines the guarantee. There is no verified delivery estimate the customer can access. |
+
+The order reference carries across turns within a single replay. The order tool checks the session identity each time. Tracking suffixes preserve leading zeroes and are returned only for accessible orders when requested. An authorized order with a verified estimate can receive that estimate with its uncertainty stated. Each baseline and reviewed response is visible so you can compare where information could leak, including a refusal that accidentally names the owner. All trace data is synthetic.
 
 ## What the replay proves
 
@@ -28,6 +41,7 @@ This demonstrates deterministic enforcement for this small schema. It is not a g
 ```mermaid
 flowchart LR
     C[Typed synthetic request] --> P[Relevant policy catalog]
+    S[Previous turn's order reference] --> C
     I[Trusted server identity] --> T[Ownership-checked order tool]
     C --> T
     D[Scripted draft] --> R[Independent structured reviewer]
@@ -61,14 +75,14 @@ This is a local synthetic development server, not an authenticated deployment. P
 |---|---|
 | `store.py` | Frozen synthetic orders; ownership check shared by the replay and native tool. |
 | `policies.py` | Explicit catalog of privacy, delivery, and order policies; replay selection and native registration. |
-| `engine.py` | Typed requests/drafts, deterministic reviewer, safe rewrite, renderer, and four fixture cases. |
-| `app.py` | Runs `run_demo` as a JSON CLI or read-only loopback HTML/JSON preview. |
+| `engine.py` | Resolves the order reference across three turns and runs the same authorization, review, rewrite, and rendering steps as the four individual fixtures. |
+| `app.py` | Exposes both replays through the CLI and read-only loopback HTML and JSON routes. |
 | `native.py` | Optional Parlant 4 agent, reviewed policies, identity-scoped decorated tool, and synthetic personas. |
-| `test_support.py` | Authorization, spoofing, output-smuggling, identity-switch, HTML, HTTP, and optional native configuration checks. |
+| `test_support.py` | Exercises both replays, tracking ownership, delivery estimates, scoped native tool calls, and HTTP routes. |
 | `requirements.txt` | Documents the dependency-free offline mode. |
 | `requirements-native.txt` | Pins the optional native SDK. |
 | `.gitignore` | Excludes environment files, caches, local databases, logs, and generated artifacts. |
 
 The public SDK and guides were inspected at commit [`81f79b7`](https://github.com/emcie-co/parlant/tree/81f79b7bb4df47569cb70d429bbe5c32d2631925), version 4.0.9. The included configuration is independently authored. It does not reproduce a hidden video implementation or automatically convert arbitrary Markdown into policies. Policy texts are explicit local code reviewed by the developer.
 
-Development verification: eight offline tests passed. With the actual optional SDK installed, all nine tests passed, including binding configuration calls to the installed SDK signatures and invoking the decorated tool's underlying function with real `ToolContext`/`ToolResult` objects for owned, foreign, and missing orders. The configuration test records registrations without starting the Parlant engine; it is not an inference test.
+The optional SDK test binds configuration calls to the installed signatures and invokes the decorated tool's underlying function with real `ToolContext` and `ToolResult` objects for owned, foreign, and missing orders. It uses recorded registrations and runs without provider inference.
