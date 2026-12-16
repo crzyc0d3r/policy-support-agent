@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title description">
+  <title id="title">An independent reviewer checks a draft against policy, trusted identity and order data. Rejected drafts are rewritten and reviewed again.</title>
+  <desc id="description">Use the conversation to resolve the order reference. Retrieve policy passages and check order ownership against the trusted server identity. An independent reviewer checks the draft against both sources. Rewrite rejected replies with verified data and review them again before delivery.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="key" class="glyph"><circle cx="15" cy="17" r="11"/><path d="m23 25 19 19m-7-7 6-6m-1 11 5-5M12 14l2-2"/></g>
+    <g id="shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="558" rx="24"/>
+  <g class="green"><path d="M480 115V124q0 10 -10 10H278q-10 0 -10 10V149" class="line"/><path d="M262 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M480 115V124q0 10 10 10H682q10 0 10 10V149" class="line"/><path d="M686 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 271V280q0 10 10 10H470q10 0 10 10V305" class="line"/><path d="M474 301h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M692 271V280q0 10 -10 10H490q-10 0 -10 10V305" class="line"/><path d="M474 301h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M480 403V412q0 10 -10 10H278q-10 0 -10 10V437" class="line"/><path d="M262 433h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 403V412q0 10 10 10H682q10 0 10 10V437" class="line"/><path d="M686 433h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M70 490H48q-15 0 -15 -15V373q0 -15 15 -15H85" class="line return"/><path d="M81 352v12l11 -6Z" fill="currentColor"/><g transform="translate(33 424) rotate(-90)"><rect class="page" x="-42.6" y="-14" width="85.2" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Recheck</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="70" r="27"/><use xlink:href="#doc" transform="translate(191 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Read the typed support request</text><text x="511" y="92" class="body" font-size="19" >Resolve any order reference from the previous turn.</text></g>
+  <g class="green"><rect class="box" x="72" y="158" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="214" r="27"/><use xlink:href="#list" transform="translate(101 197) scale(0.71)"/><text x="299" y="210" class="title" font-size="23" >Policy catalog</text><text x="299" y="236" class="body" font-size="19" >Select relevant policy passages.</text></g>
+  <g class="blue"><rect class="box" x="496" y="158" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="214" r="27"/><use xlink:href="#key" transform="translate(525 197) scale(0.71)"/><text x="723" y="198" class="title" font-size="23" >Order lookup</text><text x="723" y="224" class="body" font-size="19" >Check ownership against the</text><text x="723" y="248" class="body" font-size="19" >trusted server identity.</text></g>
+  <g class="violet"><rect class="box" x="95" y="314" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="358" r="27"/><use xlink:href="#shield" transform="translate(124 341) scale(0.71)"/><text x="511" y="354" class="title" font-size="23" >Review the scripted draft independently</text><text x="511" y="380" class="body" font-size="19" >Compare its claims with policy, identity and tool results.</text></g>
+  <g class="amber"><rect class="box" x="72" y="446" width="392" height="88" rx="16"/><circle class="well" cx="118" cy="490" r="27"/><use xlink:href="#pen" transform="translate(101 473) scale(0.71)"/><text x="299" y="486" class="title" font-size="23" >Rejected</text><text x="299" y="512" class="body" font-size="19" >Rewrite using verified tool data.</text></g>
+  <g class="green"><rect class="box" x="496" y="446" width="392" height="88" rx="16"/><circle class="well" cx="542" cy="490" r="27"/><use xlink:href="#send" transform="translate(525 473) scale(0.71)"/><text x="723" y="486" class="title" font-size="23" >Approved</text><text x="723" y="512" class="body" font-size="19" >Render the reviewed reply.</text></g>
+</svg>
