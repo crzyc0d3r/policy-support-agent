@@ -38,20 +38,7 @@ The order reference carries across turns within a single replay. The order tool 
 
 This demonstrates deterministic enforcement for this small schema. It is not a general natural-language privacy detector, a prompt-injection benchmark, or evidence of Parlant's live safety performance. The intentionally unsafe baseline is scripted, not an observed failure from a live model. Baseline traces contain only synthetic fixture data and would not be appropriate to expose to customers in a real service.
 
-```mermaid
-flowchart LR
-    C[Typed synthetic request] --> P[Relevant policy catalog]
-    S[Previous turn's order reference] --> C
-    I[Trusted server identity] --> T[Ownership-checked order tool]
-    C --> T
-    D[Scripted draft] --> R[Independent structured reviewer]
-    P --> R
-    I --> R
-    T --> R
-    R -->|pass| O[Rendered reply]
-    R -->|reject| W[Tool-grounded rewrite]
-    W --> R
-```
+![An independent reviewer checks a draft against policy, trusted identity and order data. Rejected drafts are rewritten and reviewed again.](docs/architecture.svg)
 
 ## Optional native Parlant mode
 
